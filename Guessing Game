@@ -1,0 +1,64 @@
+def myGame():
+    #Introduction
+    print("""
+Welcome user, this is a simple game of guessing the number.
+The game will progress in difficulty every 5 levels until reaching 15 levels.
+Integer values only.
+
+Are you ready?
+    """)
+    #Begin
+    import random
+    start = input("Type START to begin: ")
+
+    if start.upper() == 'START':
+        print("Great! Let's start the game!")
+
+        #Level increase 
+        levels = list(range(1,16))
+        score = 0
+
+        for level in levels:
+            if level <= 5:
+                max_number = 10
+            elif level <= 10:
+                max_number = 25
+            else:
+                max_number = 50
+
+            print(f"\n-- Level {level} ---")
+
+            #game code
+            number = random.randint(1, max_number)
+            guess = None
+
+            while guess != number:      
+                guess = int(input(f"Guess a number between 1 and {max_number}: "))
+
+                if guess == number:
+                    print("You guessed it right!")
+                    score += 10
+                else:
+                    score -= 1
+                    difference = abs(number - guess)
+
+                    if difference <=2:
+                        print("Hot! You're very close!")
+                    elif difference <=4:
+                        print("Warm! You're getting closer.")
+                    else:
+                        print("Cold! You're far away.")
+
+                    print(f" -1 point (Score: {score})")
+
+       
+        print("Final score:", score)
+        print("Thanks for playing. Goodbye!")
+
+    else:
+        print("Maybe next time. Goodbye!")
+
+
+myGame()
+
+
